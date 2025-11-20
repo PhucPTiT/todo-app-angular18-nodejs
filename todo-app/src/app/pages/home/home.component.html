@@ -1,0 +1,35 @@
+<div class="home-container">
+  <h1>Danh sách Tasks</h1>
+  <div class="actions-bar">
+    <app-group-btn-filter
+      (filterChange)="onFilterChange($event)"
+    ></app-group-btn-filter>
+    <button nz-button nzType="primary" (click)="onAddTask()">Thêm Task</button>
+  </div>
+  <div class="task-list">
+    <app-task-item
+      *ngFor="let task of filteredTasks"
+      [task]="task"
+      (delete)="onDeleteTask($event)"
+      (edit)="onEditTask($event)"
+    >
+    </app-task-item>
+  </div>
+  <p *ngIf="filteredTasks.length === 0">Không có task nào.</p>
+</div>
+
+<nz-modal
+  [(nzVisible)]="isVisible"
+  [nzTitle]="selectedTask ? 'Sửa Task ' + selectedTask.id : 'Thêm Task'"
+  [nzFooter]="null"
+  (nzOnCancel)="onCancelTask()"
+>
+  <ng-container *nzModalContent>
+    <app-task-form
+      [task]="selectedTask"
+      (save)="onSaveTask($event)"
+      (cancel)="onCancelTask()"
+    >
+    </app-task-form>
+  </ng-container>
+</nz-modal>

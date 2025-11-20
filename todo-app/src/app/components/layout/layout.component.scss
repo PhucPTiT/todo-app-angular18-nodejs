@@ -1,0 +1,14 @@
+.layout {
+  display: flex;
+  height: 100vh;
+}
+
+app-sidebar {
+  width: 350px; /* Adjust as needed */
+  background-color: #f0f0f0; /* Optional */
+}
+
+.content {
+  flex: 1;
+  padding: 20px;
+}

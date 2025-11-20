@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "todo": "dsafasdfasd",
+        "completed": true,
+        "userId": 1
+    },
+    {
+        "id": 2,
+        "todo": "fdsafasdfasdf",
+        "completed": true,
+        "userId": 1
+    }
+]

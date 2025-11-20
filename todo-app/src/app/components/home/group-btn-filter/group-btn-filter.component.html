@@ -1,0 +1,8 @@
+<nz-radio-group
+  [(ngModel)]="selectedFilter"
+  (ngModelChange)="onFilterChange($event)"
+>
+  <label nz-radio nzValue="all">Tất cả</label>
+  <label nz-radio nzValue="completed">Hoàn thành</label>
+  <label nz-radio nzValue="incomplete">Chưa hoàn thành</label>
+</nz-radio-group>

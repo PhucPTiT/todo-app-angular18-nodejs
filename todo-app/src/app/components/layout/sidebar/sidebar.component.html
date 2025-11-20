@@ -1,0 +1,28 @@
+<div class="sidebar">
+  <div class="routes">
+    <div class="wrap_avatar"><app-avatar [size]="80"></app-avatar></div>
+    <div class="info">
+      <p class="name">Phúc Nguyễn</p>
+      <p class="mail">phucnguyen&#64;example.com</p>
+    </div>
+    <!-- <nav class="nav-list">
+      <a
+        [routerLink]="route.url"
+        routerLinkActive="active"
+        class="nav-item"
+        *ngFor="let route of routes"
+      >
+        <i [class]="route.icon"></i>
+        <span>{{ route.name }}</span>
+      </a>
+    </nav> -->
+    <nav class="nav-list">
+      @for (route of routes; track route.url) {
+      <a [routerLink]="route.url" routerLinkActive="active" class="nav-item">
+        <i [class]="route.icon"></i>
+        <span>{{ route.name }}</span>
+      </a>
+      }
+    </nav>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<div class="add-tasks-container">
+  <h2>Add Multiple Tasks</h2>
+  <form [formGroup]="listTaskForm" (ngSubmit)="submit()">
+    <div formArrayName="listTasks">
+      <div
+        *ngFor="let task of getListTasks().controls; let i = index"
+        [formGroupName]="i"
+        class="task-item"
+      >
+        <input
+          type="text"
+          formControlName="todo"
+          placeholder="Enter task description"
+          class="task-input"
+        />
+        <input
+          type="checkbox"
+          formControlName="completed"
+          class="task-checkbox"
+        />
+        Completed
+        <button
+          type="button"
+          (click)="removeTask(i)"
+          nz-button
+          nzType="default"
+          nzDanger
+          nzSize="small"
+          *ngIf="getListTasks().length > 1"
+        >
+          <span nz-icon nzType="delete"></span>
+        </button>
+      </div>
+    </div>
+    <button type="button" (click)="addTask()" nz-button nzType="default">
+      <span nz-icon nzType="plus"></span> Add Task
+    </button>
+    <div class="form-actions">
+      <button
+        type="submit"
+        nz-button
+        nzType="primary"
+        [disabled]="!listTaskForm.valid"
+      >
+        Submit
+      </button>
+      <button type="button" (click)="cancel()" nz-button nzType="default">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,17 @@
+<div class="task-item" [class.completed]="task.completed">
+  <div class="task-header">
+    <h3>{{ task.todo }}</h3>
+    <div class="task-actions">
+      <button (click)="onEdit()" class="edit-btn">Sửa</button>
+      <button (click)="onDelete()" class="delete-btn">Xóa</button>
+    </div>
+  </div>
+  <div class="task-body">
+    <p><strong>ID:</strong> {{ task.id }}</p>
+    <p><strong>User ID:</strong> {{ task.userId }}</p>
+    <p>
+      <strong>Trạng thái:</strong>
+      {{ task.completed ? "Hoàn thành" : "Chưa hoàn thành" }}
+    </p>
+  </div>
+</div>

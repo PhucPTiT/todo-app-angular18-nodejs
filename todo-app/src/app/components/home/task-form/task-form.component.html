@@ -1,0 +1,66 @@
+<form nz-form [formGroup]="taskForm" nzLayout="vertical" *ngIf="task">
+  <nz-form-item>
+    <nz-form-label>ID</nz-form-label>
+    <nz-form-control>
+      <input
+        nz-input
+        formControlName="id"
+        readonly
+        nz-tooltip="Trường này không thể chỉnh sửa"
+      />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label nzRequired>Todo</nz-form-label>
+    <nz-form-control [nzErrorTip]="todoErrorTpl">
+      <input nz-input formControlName="todo" placeholder="Nhập nội dung todo" />
+    </nz-form-control>
+    <ng-template #todoErrorTpl let-control>
+      <ng-container *ngIf="control.hasError('required')">
+        Vui lòng nhập todo!
+      </ng-container>
+      <ng-container *ngIf="control.hasError('minlength')">
+        Todo phải có ít nhất 3 ký tự!
+      </ng-container>
+    </ng-template>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <label nz-checkbox formControlName="completed">Đã hoàn thành</label>
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-label>User ID</nz-form-label>
+    <nz-form-control>
+      <input
+        nz-input
+        formControlName="userId"
+        readonly
+        nz-tooltip="Trường này không thể chỉnh sửa"
+      />
+    </nz-form-control>
+  </nz-form-item>
+
+  <nz-form-item>
+    <nz-form-control>
+      <button
+        nz-button
+        nzType="primary"
+        (click)="onSave()"
+        [disabled]="!taskForm.valid"
+      >
+        Lưu
+      </button>
+      <button nz-button (click)="onCancel()" style="margin-left: 8px">
+        Hủy
+      </button>
+    </nz-form-control>
+  </nz-form-item>
+</form>
+
+<div *ngIf="!task">
+  <p>Không có task nào được chọn.</p>
+</div>

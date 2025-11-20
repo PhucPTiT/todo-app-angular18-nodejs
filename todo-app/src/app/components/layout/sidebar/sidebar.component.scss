@@ -1,0 +1,80 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  background: #fff;
+}
+.wrap_avatar {
+        position: absolute;
+        top: -40px;
+}
+.routes {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  background: pink;
+  border-radius: 16px;
+  padding: 12px;
+  margin-top: 40px;
+  position: relative;
+  padding-top: 40px;
+  height: 100%;
+}
+
+.info {
+  margin-left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.name {
+  margin: 0;
+  font-weight: bold;
+}
+
+.mail {
+  margin: 0;
+  font-size: 0.9em;
+  color: #666;
+}
+
+.nav-list {
+  flex: 1;
+  width: 100%;
+margin-top: 20px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  text-decoration: none;
+  color: white;
+  background: transparent;
+  margin-bottom: 5px;
+  border-radius: 4px;
+}
+
+.nav-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ff69b4; /* Pink color */
+}
+
+.nav-item.active {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #ff69b4; /* Pink color */
+}
+
+.nav-item.active:hover {
+  background-color: rgba(255, 255, 255, 0.3);
+  color: #ff69b4;
+}
+
+.nav-item i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
